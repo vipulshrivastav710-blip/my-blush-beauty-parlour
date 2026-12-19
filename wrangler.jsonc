@@ -22,14 +22,8 @@
     {
       "binding": "DB",
       "database_name": "myblush-db",
-      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+      "database_id": "766ed768-bc1c-43fa-b1e5-0d2119a6776c",
       "migrations_dir": "cloudflare/migrations"
-    }
-  ],
-  "r2_buckets": [
-    {
-      "binding": "MEDIA_BUCKET",
-      "bucket_name": "myblush-media"
     }
   ]
 }
