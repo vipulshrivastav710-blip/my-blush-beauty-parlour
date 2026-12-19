@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+:root {
+  --bg-ivory: #fff9f5;
+  --bg-blush-soft: #fdf2f3;
+  --blush-pink: #e8bfc3;
+  --dusty-rose: #c58b91;
+  --dusty-rose-deep: #a56970;
+  --champagne-gold: #c5a46d;
+  --deep-brown: #3b2926;
+  --muted-brown: #6e5652;
+  --border-rose: #ecd8d9;
+}
+
+@theme inline {
+  --color-ivory: #fff9f5;
+  --color-blush: #e8bfc3;
+  --color-rose: #c58b91;
+  --color-rose-deep: #a56970;
+  --color-gold: #c5a46d;
+  --color-brown: #3b2926;
+  --color-brown-muted: #6e5652;
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-ivory);
+  color: var(--deep-brown);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+/* Subtle luxury animations */
+@keyframes fadeUpSoft {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleInSoft {
+  from {
+    opacity: 0;
+    transform: scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes backdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes whatsappPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUpSoft 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up-delay-1 {
+  animation: fadeUpSoft 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fadeUpSoft 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.animate-fade-up-delay-3 {
+  animation: fadeUpSoft 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
+}
+
+.animate-scale-in {
+  animation: scaleInSoft 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 6s ease-in-out infinite;
+}
+
+.animate-backdrop-in {
+  animation: backdropIn 0.22s ease-out both;
+}
+
+.animate-modal-in {
+  animation: modalIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-whatsapp-pulse {
+  animation: whatsappPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Scroll reveal utility controlled by RevealOnScroll */
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.luxury-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(197, 164, 109, 0.22);
+  box-shadow: 0 10px 30px -15px rgba(59, 41, 38, 0.08);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+}
+
+.luxury-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(197, 139, 145, 0.55);
+  box-shadow: 0 20px 44px -18px rgba(59, 41, 38, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up,
+  .animate-fade-up-delay-1,
+  .animate-fade-up-delay-2,
+  .animate-fade-up-delay-3,
+  .animate-scale-in,
+  .animate-float-gentle,
+  .animate-backdrop-in,
+  .animate-modal-in,
+  .animate-whatsapp-pulse {
+    animation: none !important;
+  }
+  .reveal-pending,
+  .reveal-visible,
+  .luxury-card {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+.admin-glass {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(197, 164, 109, 0.28);
+  box-shadow: 0 18px 42px -24px rgba(59, 41, 38, 0.18);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+  .print-surface {
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+  }
+}

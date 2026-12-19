@@ -1,0 +1,37 @@
+{
+  "name": "vandana",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "build:cf": "next build --webpack && opennextjs-cloudflare build --skipNextBuild",
+    "preview:cf": "wrangler dev",
+    "deploy:cf": "npm run build:cf && wrangler deploy",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "npx tsc -p tsconfig.test.json && node --require ./scripts/register-alias.cjs --test .test-dist/src/__tests__/adminSystem.test.js"
+  },
+  "dependencies": {
+    "@opennextjs/cloudflare": "^1.21.2",
+    "@supabase/supabase-js": "^2.120.1",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^1.94.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "wrangler": "^4.176.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vitest": "^3.2.7"
+  }
+}
